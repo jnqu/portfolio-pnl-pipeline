@@ -1,0 +1,23 @@
+# Install inside the conda env:  pip install -r requirements.txt
+# (Airflow is NOT here: it runs separately via Astro CLI in Phase 6.)
+
+# Data + simulation
+pandas
+numpy
+faker
+yfinance
+pyyaml
+python-dotenv
+
+# Postgres
+sqlalchemy
+psycopg2-binary
+
+# Transformations (Phase 2)
+dbt-postgres
+
+# ML (Phase 4)
+scikit-learn
+
+# Jupyter kernel for this env (for exploring data in notebooks)
+ipykernel
