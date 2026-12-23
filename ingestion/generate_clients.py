@@ -107,55 +107,6 @@ def generate_clients() -> tuple[pd.DataFrame, pd.DataFrame]:
 
     return pd.DataFrame(clients), pd.DataFrame(hidden)
 
-
-def generate_clients() -> tuple[pd.DataFrame, pd.DataFrame]:
-    config = load_config()
-    sim, cfg, profiles = config["simulation"], config["clients"], config["risk_profiles"]
-
-    # Seeding: same seed -> the exact same 200 clients every run
-    rng = np.random.default_rng(sim["seed"])
-    Faker.seed(sim["seed"])
-    fake = Faker("en_CA")
-
-    tickers = available_tickers()
-    n = cfg["n_clients"]
-
-    profile_names = list(profiles)                              # ['conservative', 'balanced', 'aggressive']
-    shares = [profiles[p]["share"] for p in profile_names]      # [0.30, 0.50, 0.20]
-    risk = rng.choice(profile_names, size=n, p=shares)
-
-    signup_dates = make_signup_dates(rng, n, cfg["n_initial"],
-                                     sim["start_date"], sim["backfill_end_date"])
-
-    clients, hidden = [], []
-    for i in range(n):
-        client_id = f"C{i + 1:04d}"                             # 0 -> C0001, 199 -> C0200
-        profile_name = str(risk[i])
-        profile = profiles[profile_name]
-        first, last = fake.first_name(), fake.last_name()
-
-        clients.append({
-            "client_id":    client_id,
-            "first_name":   first,
-            "last_name":    last,
-            "email":        make_email(first, last, rng),
-            "province":     str(rng.choice(PROVINCES, p=PROVINCE_WEIGHTS)),
-            "account_type": str(rng.choice(cfg["account_types"])),
-            "risk_profile": profile_name,
-            "signup_date":  signup_dates[i],
-        })
-
-        # Hidden behaviour: the profile's average, varied by +/-50% per client
-        k = int(rng.integers(cfg["favorite_tickers_min"], cfg["favorite_tickers_max"] + 1))
-        hidden.append({
-            "client_id":        client_id,
-            "trades_per_day":   round(profile["trades_per_day"] * rng.uniform(0.5, 1.5), 4),
-            "typical_notional": round(profile["typical_notional"] * rng.uniform(0.5, 1.5), 2),
-            "favorite_tickers": pick_favorites(rng, profile["preferred_tickers"], tickers, k),
-        })
-
-    return pd.DataFrame(clients), pd.DataFrame(hidden)
-
 def load_clients(clients: pd.DataFrame, hidden: pd.DataFrame) -> None:
     """Wipe and reload both tables in one transaction."""
     with get_engine().begin() as conn:
