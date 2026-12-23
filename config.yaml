@@ -47,12 +47,13 @@ dirty_data:
   messy_ticker_rate: 0.01         # " aapl " instead of "AAPL"
 
 anomalies:
-  rate: 0.01                      # ~1% of trades
+  rate: 0.005                     # anomaly EVENTS per normal trade; rapid_fire events
+                                  # create 8-15 trades each, so ~1-2% of trades end up anomalous
   type_weights:
-    size_spike: 0.3
-    off_hours: 0.25
+    size_spike: 0.35
+    off_hours: 0.30
     price_deviation: 0.25
-    rapid_fire: 0.2
+    rapid_fire: 0.10
   size_spike_multiplier: [20, 50]
   price_deviation_pct: [0.10, 0.25]
   rapid_fire_count: [8, 15]
