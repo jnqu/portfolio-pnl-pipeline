@@ -1,0 +1,24 @@
+# dbt_project.yml: settings for the whole dbt project
+
+name: pnl                       # project name (letters and underscores only)
+version: "1.0.0"
+profile: pnl                    # which connection in profiles.yml to use
+
+model-paths: ["models"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+
+clean-targets: ["target", "dbt_packages"]   # folders `dbt clean` deletes
+
+# How each folder of models gets built
+models:
+  pnl:
+    staging:
+      +schema: staging
+      +materialized: view
+    intermediate:
+      +schema: intermediate
+      +materialized: table
+    marts:
+      +schema: marts
+      +materialized: table

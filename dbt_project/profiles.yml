@@ -1,0 +1,16 @@
+# profiles.yml: how dbt connects to Postgres.
+# Reads the same values as .env, so there's no password in this file
+# and it's safe to commit.
+
+pnl:                            # must match `profile:` in dbt_project.yml
+  target: dev                   # which output below to use by default
+  outputs:
+    dev:
+      type: postgres
+      host: "{{ env_var('PGHOST', 'localhost') }}"
+      port: "{{ env_var('PGPORT', '5432') | int }}"
+      user: "{{ env_var('PGUSER', 'postgres') }}"
+      password: "{{ env_var('PGPASSWORD', '') }}"
+      dbname: "{{ env_var('PGDATABASE', 'pnl') }}"
+      schema: dbt_dev           # fallback schema for models without +schema
+      threads: 4                # how many models dbt can build at the same time
