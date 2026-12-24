@@ -1,0 +1,14 @@
+# _sources.yml: the raw tables dbt reads from.
+# Note: the sim schema is deliberately NOT listed. It holds the answer keys,
+# and the pipeline must never read it.
+
+version: 2
+
+sources:
+  - name: raw                  # the name we'll use in SQL: source('raw', ...)
+    schema: raw                # the actual Postgres schema
+    tables:
+      - name: clients
+      - name: trades
+      - name: prices
+      - name: custodian_positions

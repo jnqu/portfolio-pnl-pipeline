@@ -22,3 +22,4 @@ logs/
 .vscode/
 
 testREADME.md
+dbt_project/.user.yml
