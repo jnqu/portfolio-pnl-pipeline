@@ -1,0 +1,18 @@
+# _marts.yml: tests for the final tables.
+
+version: 2
+
+models:
+  - name: fct_trades
+    columns:
+      - name: trade_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_clients
+    columns:
+      - name: client_id
+        data_tests:
+          - unique
+          - not_null

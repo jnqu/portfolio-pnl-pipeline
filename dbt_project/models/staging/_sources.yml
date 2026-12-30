@@ -11,4 +11,12 @@ sources:
       - name: clients
       - name: trades
       - name: prices
+        columns:
+          - name: close
+            data_tests:
+              # Warn (don't fail) when a day's prices are incomplete.
+              # stg_prices already drops those rows.
+              - not_null:
+                  config:
+                    severity: warn
       - name: custodian_positions
